@@ -50,5 +50,15 @@ export const paths = {
       five: `${ROOTS.DASHBOARD}/group/five`,
       six: `${ROOTS.DASHBOARD}/group/six`,
     },
+    forms: {
+      root: `${ROOTS.DASHBOARD}/forms`,
+      new: `${ROOTS.DASHBOARD}/forms/new`,
+      edit: (id) => `${ROOTS.DASHBOARD}/forms/${id}/edit`,
+      responses: (id) => `${ROOTS.DASHBOARD}/forms/${id}/responses`,
+    },
+  },
+  // CLIENT
+  form: {
+    view: (id) => `/form/${id}`,
   },
 };
