@@ -30,12 +30,12 @@ import { signInWithPassword } from '../../context/jwt';
 export const SignInSchema = zod.object({
   email: zod
     .string()
-    .min(1, { message: 'Email is required!' })
-    .email({ message: 'Email must be a valid email address!' }),
+    .min(1, { message: 'ایمیل الزامی است!' })
+    .email({ message: 'ایمیل باید معتبر باشد!' }),
   password: zod
     .string()
-    .min(1, { message: 'Password is required!' })
-    .min(6, { message: 'Password must be at least 6 characters!' }),
+    .min(1, { message: 'رمز عبور الزامی است!' })
+    .min(6, { message: 'رمز عبور باید حداقل ۶ کاراکتر باشد!' }),
 });
 
 // ----------------------------------------------------------------------
@@ -50,8 +50,8 @@ export function JwtSignInView() {
   const [errorMessage, setErrorMessage] = useState(null);
 
   const defaultValues = {
-    email: 'demo@minimals.cc',
-    password: '@2Minimal',
+    email: 'admin@quiz.com',
+    password: 'admin123',
   };
 
   const methods = useForm({
@@ -69,7 +69,7 @@ export function JwtSignInView() {
       await signInWithPassword({ email: data.email, password: data.password });
       await checkUserSession?.();
 
-      router.refresh();
+      router.push(paths.dashboard.forms.root);
     } catch (error) {
       console.error(error);
       const feedbackMessage = getErrorMessage(error);
@@ -79,7 +79,7 @@ export function JwtSignInView() {
 
   const renderForm = () => (
     <Box sx={{ gap: 3, display: 'flex', flexDirection: 'column' }}>
-      <Field.Text name="email" label="Email address" slotProps={{ inputLabel: { shrink: true } }} />
+      <Field.Text name="email" label="ایمیل" slotProps={{ inputLabel: { shrink: true } }} />
 
       <Box sx={{ gap: 1.5, display: 'flex', flexDirection: 'column' }}>
         <Link
@@ -89,13 +89,13 @@ export function JwtSignInView() {
           color="inherit"
           sx={{ alignSelf: 'flex-end' }}
         >
-          Forgot password?
+          رمز عبور را فراموش کرده‌اید؟
         </Link>
 
         <Field.Text
           name="password"
-          label="Password"
-          placeholder="6+ characters"
+          label="رمز عبور"
+          placeholder="حداقل ۶ کاراکتر"
           type={showPassword.value ? 'text' : 'password'}
           slotProps={{
             inputLabel: { shrink: true },
@@ -121,9 +121,9 @@ export function JwtSignInView() {
         type="submit"
         variant="contained"
         loading={isSubmitting}
-        loadingIndicator="Sign in..."
+        loadingIndicator="در حال ورود..."
       >
-        Sign in
+        ورود
       </Button>
     </Box>
   );
@@ -131,22 +131,15 @@ export function JwtSignInView() {
   return (
     <>
       <FormHead
-        title="Sign in to your account"
-        description={
-          <>
-            {`Don’t have an account? `}
-            <Link component={RouterLink} href={paths.auth.jwt.signUp} variant="subtitle2">
-              Get started
-            </Link>
-          </>
-        }
-        sx={{ textAlign: { xs: 'center', md: 'left' } }}
+        title="ورود به حساب کاربری"
+        sx={{ textAlign: { xs: 'center', md: 'right' } }}
       />
 
       <Alert severity="info" sx={{ mb: 3 }}>
-        Use <strong>{defaultValues.email}</strong>
-        {' with password '}
+        از ایمیل <strong>{defaultValues.email}</strong>
+        {' با رمز عبور '}
         <strong>{defaultValues.password}</strong>
+        {' استفاده کنید'}
       </Alert>
 
       {!!errorMessage && (

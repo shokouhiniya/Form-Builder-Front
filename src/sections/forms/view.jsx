@@ -20,6 +20,10 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import CircularProgress from '@mui/material/CircularProgress';
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import Paper from '@mui/material/Paper';
+import Tooltip from '@mui/material/Tooltip';
 
 import { Iconify } from 'src/components/iconify';
 import { DashboardContent } from 'src/layouts/dashboard';
@@ -62,66 +66,210 @@ export function FormsListView() {
 
   return (
     <DashboardContent maxWidth="lg">
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-        <Typography variant="h4">فرم‌ها</Typography>
-        <Button
-          variant="contained"
-          startIcon={<Iconify icon="mingcute:add-line" />}
-          onClick={() => router.push(paths.dashboard.forms.new)}
-        >
-          فرم جدید
-        </Button>
-      </Box>
+      {/* Header */}
+      <Paper
+        elevation={0}
+        sx={{
+          p: 3,
+          mb: 3,
+          borderRadius: 2,
+          border: '1px solid',
+          borderColor: 'divider',
+        }}
+      >
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Box>
+            <Typography variant="h4" sx={{ fontWeight: 700, mb: 0.5 }}>
+              مدیریت فرم‌ها
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {forms.length} فرم ثبت شده
+            </Typography>
+          </Box>
+          <Button
+            variant="contained"
+            size="large"
+            startIcon={<Iconify icon="mingcute:add-line" />}
+            onClick={() => router.push(paths.dashboard.forms.new)}
+            sx={{
+              px: 3,
+              fontWeight: 600,
+            }}
+          >
+            فرم جدید
+          </Button>
+        </Stack>
+      </Paper>
 
       {loading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', py: 5 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
           <CircularProgress />
         </Box>
       ) : forms.length === 0 ? (
-        <Card sx={{ p: 5, textAlign: 'center' }}>
-          <Typography color="text.secondary">هنوز فرمی ساخته نشده</Typography>
-        </Card>
+        <Paper
+          elevation={0}
+          sx={{
+            p: 8,
+            textAlign: 'center',
+            borderRadius: 2,
+            border: '2px dashed',
+            borderColor: 'divider',
+          }}
+        >
+          <Iconify
+            icon="solar:inbox-line-bold"
+            width={80}
+            sx={{ color: 'text.disabled', mb: 2 }}
+          />
+          <Typography variant="h6" color="text.secondary" sx={{ mb: 1 }}>
+            هنوز فرمی ساخته نشده
+          </Typography>
+          <Typography variant="body2" color="text.disabled">
+            برای شروع، یک فرم جدید بسازید
+          </Typography>
+        </Paper>
       ) : (
-        <Card>
+        <Card
+          elevation={0}
+          sx={{
+            borderRadius: 2,
+            border: '1px solid',
+            borderColor: 'divider',
+          }}
+        >
           <TableContainer>
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>عنوان</TableCell>
-                  <TableCell>تاریخ ساخت</TableCell>
-                  <TableCell align="left">عملیات</TableCell>
+                  <TableCell
+                    align="right"
+                    sx={{
+                      bgcolor: 'grey.50',
+                      fontWeight: 700,
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    عنوان فرم
+                  </TableCell>
+                  <TableCell
+                    align="right"
+                    sx={{
+                      bgcolor: 'grey.50',
+                      fontWeight: 700,
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    تعداد سوالات
+                  </TableCell>
+                  <TableCell
+                    align="right"
+                    sx={{
+                      bgcolor: 'grey.50',
+                      fontWeight: 700,
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    تاریخ ساخت
+                  </TableCell>
+                  <TableCell
+                    align="right"
+                    sx={{
+                      bgcolor: 'grey.50',
+                      fontWeight: 700,
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    عملیات
+                  </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {forms.map((form) => (
-                  <TableRow key={form.id} hover>
+                  <TableRow
+                    key={form.id}
+                    hover
+                    sx={{
+                      '&:hover': {
+                        bgcolor: 'action.hover',
+                      },
+                    }}
+                  >
                     <TableCell
-                      sx={{ cursor: 'pointer' }}
+                      align="right"
+                      sx={{
+                        cursor: 'pointer',
+                        fontWeight: 600,
+                      }}
                       onClick={() => router.push(paths.dashboard.forms.edit(form.id))}
                     >
-                      {form.title}
+                      <Stack direction="row" alignItems="center" spacing={1}>
+                        <Iconify icon="solar:document-text-bold" width={20} />
+                        <Typography variant="body2" fontWeight={600}>
+                          {form.title}
+                        </Typography>
+                      </Stack>
                     </TableCell>
-                    <TableCell>{fDateTime(form.created_at)}</TableCell>
-                    <TableCell align="left">
-                      <IconButton
-                        onClick={() => router.push(paths.dashboard.forms.edit(form.id))}
-                        title="ویرایش"
-                      >
-                        <Iconify icon="solar:pen-bold" />
-                      </IconButton>
-                      <IconButton
-                        onClick={() => router.push(paths.dashboard.forms.responses(form.id))}
-                        title="پاسخ‌ها"
-                      >
-                        <Iconify icon="solar:list-bold" />
-                      </IconButton>
-                      <IconButton
-                        color="error"
-                        onClick={() => setDeleteId(form.id)}
-                        title="حذف"
-                      >
-                        <Iconify icon="solar:trash-bin-trash-bold" />
-                      </IconButton>
+                    <TableCell align="right">
+                      <Chip
+                        label={`${form.questions?.length || 0} سوال`}
+                        size="small"
+                        sx={{
+                          fontWeight: 600,
+                          bgcolor: 'primary.lighter',
+                          color: 'primary.main',
+                        }}
+                      />
+                    </TableCell>
+                    <TableCell align="right">
+                      <Typography variant="body2" color="text.secondary">
+                        {fDateTime(form.created_at)}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="right">
+                      <Stack direction="row" spacing={0.5}>
+                        <Tooltip title="ویرایش فرم" placement="top">
+                          <IconButton
+                            size="small"
+                            onClick={() => router.push(paths.dashboard.forms.edit(form.id))}
+                            sx={{
+                              color: 'primary.main',
+                              '&:hover': {
+                                bgcolor: 'primary.lighter',
+                              },
+                            }}
+                          >
+                            <Iconify icon="solar:pen-bold" width={20} />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="مشاهده پاسخ‌ها" placement="top">
+                          <IconButton
+                            size="small"
+                            onClick={() => router.push(paths.dashboard.forms.responses(form.id))}
+                            sx={{
+                              color: 'success.main',
+                              '&:hover': {
+                                bgcolor: 'success.lighter',
+                              },
+                            }}
+                          >
+                            <Iconify icon="solar:clipboard-list-bold" width={20} />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="حذف فرم" placement="top">
+                          <IconButton
+                            size="small"
+                            onClick={() => setDeleteId(form.id)}
+                            sx={{
+                              color: 'error.main',
+                              '&:hover': {
+                                bgcolor: 'error.lighter',
+                              },
+                            }}
+                          >
+                            <Iconify icon="solar:trash-bin-trash-bold" width={20} />
+                          </IconButton>
+                        </Tooltip>
+                      </Stack>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -131,11 +279,24 @@ export function FormsListView() {
         </Card>
       )}
 
-      <Dialog open={!!deleteId} onClose={() => setDeleteId(null)}>
-        <DialogTitle>حذف فرم</DialogTitle>
-        <DialogContent>آیا از حذف این فرم مطمئن هستید؟</DialogContent>
-        <DialogActions>
-          <Button onClick={() => setDeleteId(null)}>انصراف</Button>
+      {/* Delete Dialog */}
+      <Dialog
+        open={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        maxWidth="xs"
+        fullWidth
+      >
+        <DialogTitle sx={{ fontWeight: 700 }}>حذف فرم</DialogTitle>
+        <DialogContent>
+          <Typography>آیا از حذف این فرم مطمئن هستید؟</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            این عملیات قابل بازگشت نیست.
+          </Typography>
+        </DialogContent>
+        <DialogActions sx={{ p: 2.5 }}>
+          <Button onClick={() => setDeleteId(null)} variant="outlined">
+            انصراف
+          </Button>
           <Button color="error" variant="contained" onClick={handleDelete}>
             حذف
           </Button>

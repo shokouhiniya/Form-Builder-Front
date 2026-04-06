@@ -15,6 +15,8 @@ import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 
 import { Iconify } from 'src/components/iconify';
 import { DashboardContent } from 'src/layouts/dashboard';
@@ -68,30 +70,93 @@ export function ResponsesView({ formId }) {
 
   return (
     <DashboardContent maxWidth="lg">
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-        <Typography variant="h4">پاسخ‌های: {form?.title}</Typography>
-        <Button
-          variant="outlined"
-          startIcon={<Iconify icon="solar:arrow-right-bold" />}
-          onClick={() => router.push(paths.dashboard.forms.root)}
-        >
-          بازگشت
-        </Button>
-      </Box>
+      {/* Header */}
+      <Paper
+        elevation={0}
+        sx={{
+          p: 3,
+          mb: 3,
+          borderRadius: 2,
+          border: '1px solid',
+          borderColor: 'divider',
+        }}
+      >
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Box>
+            <Typography variant="h4" sx={{ fontWeight: 700, mb: 0.5 }}>
+              پاسخ‌های فرم
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {form?.title} • {responses.length} پاسخ
+            </Typography>
+          </Box>
+          <Button
+            variant="outlined"
+            startIcon={<Iconify icon="solar:arrow-right-bold" />}
+            onClick={() => router.push(paths.dashboard.forms.root)}
+            sx={{ fontWeight: 600 }}
+          >
+            بازگشت
+          </Button>
+        </Stack>
+      </Paper>
 
       {responses.length === 0 ? (
-        <Card sx={{ p: 5, textAlign: 'center' }}>
-          <Typography color="text.secondary">هنوز پاسخی ثبت نشده</Typography>
-        </Card>
+        <Paper
+          elevation={0}
+          sx={{
+            p: 8,
+            textAlign: 'center',
+            borderRadius: 2,
+            border: '2px dashed',
+            borderColor: 'divider',
+          }}
+        >
+          <Iconify
+            icon="solar:inbox-line-bold"
+            width={80}
+            sx={{ color: 'text.disabled', mb: 2 }}
+          />
+          <Typography variant="h6" color="text.secondary" sx={{ mb: 1 }}>
+            هنوز پاسخی ثبت نشده
+          </Typography>
+          <Typography variant="body2" color="text.disabled">
+            پاسخ‌های ثبت شده در اینجا نمایش داده می‌شوند
+          </Typography>
+        </Paper>
       ) : (
-        <Card>
+        <Card
+          elevation={0}
+          sx={{
+            borderRadius: 2,
+            border: '1px solid',
+            borderColor: 'divider',
+          }}
+        >
           <TableContainer sx={{ overflow: 'auto' }}>
             <Table stickyHeader>
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ minWidth: 120 }}>نام شرکت‌کننده</TableCell>
+                  <TableCell
+                    sx={{
+                      minWidth: 150,
+                      bgcolor: 'grey.50',
+                      fontWeight: 700,
+                      fontSize: '0.875rem',
+                    }}
+                  >
+                    نام شرکت‌کننده
+                  </TableCell>
                   {questions.map((q) => (
-                    <TableCell key={q.id} sx={{ minWidth: 150 }}>
+                    <TableCell
+                      key={q.id}
+                      sx={{
+                        minWidth: 200,
+                        bgcolor: 'grey.50',
+                        fontWeight: 700,
+                        fontSize: '0.875rem',
+                      }}
+                    >
                       {q.text}
                     </TableCell>
                   ))}
@@ -99,10 +164,24 @@ export function ResponsesView({ formId }) {
               </TableHead>
               <TableBody>
                 {responses.map((resp) => (
-                  <TableRow key={resp.id}>
-                    <TableCell>{resp.participant_name}</TableCell>
+                  <TableRow
+                    key={resp.id}
+                    hover
+                    sx={{
+                      '&:hover': {
+                        bgcolor: 'action.hover',
+                      },
+                    }}
+                  >
+                    <TableCell sx={{ fontWeight: 600 }}>
+                      {resp.participant_name}
+                    </TableCell>
                     {questions.map((q) => (
-                      <TableCell key={q.id}>{getAnswerText(resp, q.id)}</TableCell>
+                      <TableCell key={q.id}>
+                        <Typography variant="body2" color="text.secondary">
+                          {getAnswerText(resp, q.id)}
+                        </Typography>
+                      </TableCell>
                     ))}
                   </TableRow>
                 ))}

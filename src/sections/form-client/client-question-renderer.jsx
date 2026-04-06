@@ -15,28 +15,44 @@ export function ClientQuestionRenderer({ question, index, totalQuestions, answer
   const prize = isPrizeQuestion(question, isLast);
 
   return (
-    <Box sx={{ mb: 3 }}>
+    <Box>
       {question.image_url && (
         <CardMedia
           component="img"
           image={question.image_url}
           alt="تصویر سوال"
-          sx={{ borderRadius: 2, mb: 2, maxHeight: 300, objectFit: 'contain' }}
+          sx={{ borderRadius: 1, mb: 2, maxHeight: 300, objectFit: 'contain' }}
         />
       )}
 
       {question.type !== 'static_text' && (
-        <Typography variant="subtitle1" sx={{ mb: 1, fontWeight: 600 }}>
-          {index + 1}. {question.text}
+        <Typography variant="h6" sx={{ mb: 2, fontWeight: 700, color: '#2C3E50' }}>
+          {question.text}
         </Typography>
       )}
 
       {question.type === 'short_answer' && (
         <TextField
           fullWidth
-          placeholder="پاسخ کوتاه..."
+          placeholder="پاسخت رو اینجا بنویس..."
           value={answer?.value || ''}
           onChange={(e) => onAnswerChange({ question_id: question.id, value: e.target.value })}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              borderRadius: 3,
+              bgcolor: '#FFF9F0',
+              '& fieldset': {
+                borderColor: '#FFE5E5',
+                borderWidth: 2,
+              },
+              '&:hover fieldset': {
+                borderColor: '#FFD6A5',
+              },
+              '&.Mui-focused fieldset': {
+                borderColor: '#FF9A8B',
+              },
+            },
+          }}
         />
       )}
 
@@ -45,9 +61,25 @@ export function ClientQuestionRenderer({ question, index, totalQuestions, answer
           fullWidth
           multiline
           rows={4}
-          placeholder="پاسخ بلند..."
+          placeholder="پاسخ کاملت رو اینجا بنویس..."
           value={answer?.value || ''}
           onChange={(e) => onAnswerChange({ question_id: question.id, value: e.target.value })}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              borderRadius: 3,
+              bgcolor: '#FFF9F0',
+              '& fieldset': {
+                borderColor: '#FFE5E5',
+                borderWidth: 2,
+              },
+              '&:hover fieldset': {
+                borderColor: '#FFD6A5',
+              },
+              '&.Mui-focused fieldset': {
+                borderColor: '#FF9A8B',
+              },
+            },
+          }}
         />
       )}
 
@@ -61,13 +93,30 @@ export function ClientQuestionRenderer({ question, index, totalQuestions, answer
             })
           }
         >
-          {(question.options || []).map((opt) => (
+          {(question.options || []).map((opt, idx) => (
             <FormControlLabel
               key={opt.id}
               value={opt.id}
               control={<Radio />}
               label={opt.text}
-              sx={{ mb: 0.5 }}
+              sx={{
+                mb: 1.5,
+                p: 2,
+                borderRadius: 3,
+                border: '2px solid',
+                borderColor: answer?.selected_option_id === opt.id ? '#FF9A8B' : '#FFE5E5',
+                bgcolor: answer?.selected_option_id === opt.id ? '#FFF4E6' : 'white',
+                transition: 'all 0.3s',
+                '&:hover': {
+                  borderColor: '#FFD6A5',
+                  bgcolor: '#FFF9F0',
+                  transform: 'translateX(-4px)',
+                },
+                '& .MuiFormControlLabel-label': {
+                  fontWeight: answer?.selected_option_id === opt.id ? 600 : 400,
+                  color: '#2C3E50',
+                },
+              }}
             />
           ))}
         </RadioGroup>

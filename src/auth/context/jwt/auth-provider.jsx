@@ -29,7 +29,9 @@ export function AuthProvider({ children }) {
 
         const res = await axios.get(endpoints.auth.me);
 
-        const { user } = res.data;
+        // Backend wraps response in { meta, data }
+        const responseData = res.data?.data || res.data;
+        const { user } = responseData;
 
         setState({ user: { ...user, accessToken }, loading: false });
       } else {

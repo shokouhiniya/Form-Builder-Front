@@ -21,24 +21,12 @@ export function HeaderSection({
   layoutQuery = 'md',
   ...other
 }) {
-  const { offsetTop: isOffset } = useScrollOffsetTop();
-
   return (
     <HeaderRoot
       position="sticky"
       color="transparent"
-      isOffset={isOffset}
-      disableOffset={disableOffset}
-      disableElevation={disableElevation}
       className={mergeClasses([layoutClasses.header, className])}
-      sx={[
-        (theme) => ({
-          ...(isOffset && {
-            '--color': `var(--offset-color, ${theme.vars.palette.text.primary})`,
-          }),
-        }),
-        ...(Array.isArray(sx) ? sx : [sx]),
-      ]}
+      sx={sx}
       {...other}
     >
       {slots?.topArea}
@@ -62,50 +50,24 @@ const HeaderRoot = styled(AppBar, {
   shouldForwardProp: (prop) =>
     !['isOffset', 'disableOffset', 'disableElevation', 'sx'].includes(prop),
 })(({ isOffset, disableOffset, disableElevation, theme }) => {
-  const pauseZindex = { top: -1, bottom: -2 };
-
-  const pauseStyles = {
-    opacity: 0,
-    content: '""',
-    visibility: 'hidden',
-    position: 'absolute',
-    transition: theme.transitions.create(['opacity', 'visibility'], {
-      easing: theme.transitions.easing.easeInOut,
-      duration: theme.transitions.duration.shorter,
-    }),
-  };
-
   const bgStyles = {
     ...theme.mixins.bgBlur({
       color: varAlpha(theme.vars.palette.background.defaultChannel, 0.8),
     }),
-    ...pauseStyles,
+    opacity: 1,
+    visibility: 'visible',
+    content: '""',
+    position: 'absolute',
     top: 0,
     left: 0,
     width: '100%',
     height: '100%',
-    zIndex: pauseZindex.top,
-    ...(isOffset && { opacity: 1, visibility: 'visible' }),
-  };
-
-  const shadowStyles = {
-    ...pauseStyles,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: 24,
-    margin: 'auto',
-    borderRadius: '50%',
-    width: `calc(100% - 48px)`,
-    zIndex: pauseZindex.bottom,
-    boxShadow: theme.vars.customShadows.z8,
-    ...(isOffset && { opacity: 0.48, visibility: 'visible' }),
+    zIndex: -1,
   };
 
   return {
     zIndex: 'var(--layout-header-zIndex)',
-    ...(!disableOffset && { '&::before': bgStyles }),
-    ...(!disableElevation && { '&::after': shadowStyles }),
+    '&::before': bgStyles,
   };
 });
 

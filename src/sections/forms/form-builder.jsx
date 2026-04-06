@@ -12,6 +12,9 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Divider from '@mui/material/Divider';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import IconButton from '@mui/material/IconButton';
 
 import { Iconify } from 'src/components/iconify';
 import { DashboardContent } from 'src/layouts/dashboard';
@@ -152,24 +155,88 @@ export function FormBuilderView({ formId }) {
 
   return (
     <DashboardContent maxWidth="md">
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-        <Typography variant="h4">{isEdit ? 'ویرایش فرم' : 'فرم جدید'}</Typography>
-        <Button variant="contained" onClick={handleSave} disabled={saving}>
-          {saving ? <CircularProgress size={20} /> : 'ذخیره'}
-        </Button>
-      </Box>
+      {/* Header */}
+      <Paper
+        elevation={0}
+        sx={{
+          p: 3,
+          mb: 3,
+          borderRadius: 2,
+          border: '1px solid',
+          borderColor: 'divider',
+        }}
+      >
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Stack direction="row" alignItems="center" spacing={2}>
+            <IconButton
+              onClick={() => router.push(paths.dashboard.forms.root)}
+              sx={{
+                bgcolor: 'action.hover',
+                '&:hover': {
+                  bgcolor: 'action.selected',
+                }
+              }}
+            >
+              <Iconify icon="solar:arrow-right-bold" />
+            </IconButton>
+            <Typography variant="h4" sx={{ fontWeight: 700 }}>
+              {isEdit ? 'ویرایش فرم' : 'ساخت فرم جدید'}
+            </Typography>
+          </Stack>
+          <Button
+            variant="contained"
+            onClick={handleSave}
+            disabled={saving}
+            startIcon={saving ? <CircularProgress size={20} /> : <Iconify icon="solar:check-circle-bold" />}
+            sx={{ px: 3, fontWeight: 600 }}
+          >
+            {saving ? 'در حال ذخیره...' : 'ذخیره فرم'}
+          </Button>
+        </Stack>
+      </Paper>
 
-      <Card sx={{ mb: 3 }}>
-        <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <TextField fullWidth label="عنوان فرم" value={title} onChange={(e) => setTitle(e.target.value)} />
-          <TextField fullWidth label="توضیحات خوش‌آمدگویی" multiline rows={3} value={welcomeDesc} onChange={(e) => setWelcomeDesc(e.target.value)} />
-          <TextField fullWidth label="پیام تشکر نهایی" multiline rows={2} value={thankYouMsg} onChange={(e) => setThankYouMsg(e.target.value)} />
+      <Card sx={{ mb: 3, borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
+        <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, p: 3 }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
+            اطلاعات اصلی فرم
+          </Typography>
+          <TextField
+            fullWidth
+            label="عنوان فرم"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+            placeholder="مثال: کوییز ریاضی پایه هفتم"
+            InputLabelProps={{ sx: { right: 28, left: 'auto', transformOrigin: 'right' } }}
+          />
+          <TextField
+            fullWidth
+            label="توضیحات خوش‌آمدگویی"
+            multiline
+            rows={3}
+            value={welcomeDesc}
+            onChange={(e) => setWelcomeDesc(e.target.value)}
+            placeholder="پیامی که در ابتدای فرم نمایش داده می‌شود"
+            InputLabelProps={{ sx: { right: 28, left: 'auto', transformOrigin: 'right' } }}
+          />
+          <TextField
+            fullWidth
+            label="پیام تشکر نهایی"
+            multiline
+            rows={2}
+            value={thankYouMsg}
+            onChange={(e) => setThankYouMsg(e.target.value)}
+            placeholder="پیامی که بعد از ثبت فرم نمایش داده می‌شود"
+            InputLabelProps={{ sx: { right: 28, left: 'auto', transformOrigin: 'right' } }}
+          />
         </CardContent>
       </Card>
 
-      <Divider sx={{ mb: 3 }} />
-
-      <Typography variant="h6" sx={{ mb: 2 }}>سوالات</Typography>
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
+          سوالات ({questions.length})
+        </Typography>
+      </Box>
 
       {questions.map((q, index) => (
         <QuestionCard
@@ -183,11 +250,19 @@ export function FormBuilderView({ formId }) {
 
       <Button
         variant="outlined"
+        size="large"
         startIcon={<Iconify icon="mingcute:add-line" />}
         onClick={(e) => setMenuAnchor(e.currentTarget)}
-        sx={{ mt: 1 }}
+        sx={{
+          mt: 2,
+          py: 1.5,
+          fontWeight: 600,
+          borderStyle: 'dashed',
+          borderWidth: 2,
+        }}
+        fullWidth
       >
-        افزودن سوال
+        افزودن سوال جدید
       </Button>
 
       <QuestionTypeSelector

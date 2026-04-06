@@ -16,7 +16,9 @@ export const signInWithPassword = async ({ email, password }) => {
 
     const res = await axios.post(endpoints.auth.signIn, params);
 
-    const { accessToken } = res.data;
+    // Backend wraps response in { meta, data }
+    const responseData = res.data?.data || res.data;
+    const { accessToken } = responseData;
 
     if (!accessToken) {
       throw new Error('Access token not found in response');

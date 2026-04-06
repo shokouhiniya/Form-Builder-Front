@@ -33,10 +33,13 @@ export function SignOutButton({ onClose, sx, ...other }) {
       size="large"
       color="error"
       onClick={handleLogout}
-      sx={sx}
+      sx={{ 
+        ...sx,
+        position: 'relative',
+      }}
       {...other}
     >
-      Logout
+      خروج
     </Button>
   );
 }

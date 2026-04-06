@@ -28,8 +28,8 @@ export const CONFIG = {
    */
   auth: {
     method: 'jwt',
-    skip: true,
-    redirectPath: paths.dashboard.root,
+    skip: false,
+    redirectPath: '/dashboard/forms',
   },
   /**
    * Mapbox

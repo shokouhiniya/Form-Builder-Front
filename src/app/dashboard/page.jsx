@@ -1,11 +1,17 @@
-import { CONFIG } from 'src/global-config';
+'use client';
 
-import { BlankView } from 'src/sections/blank/view';
+import { useEffect } from 'react';
+
+import { useRouter } from 'src/routes/hooks';
 
 // ----------------------------------------------------------------------
 
-export const metadata = { title: `Dashboard - ${CONFIG.appName}` };
-
 export default function Page() {
-  return <BlankView title="Page one" />;
+  const router = useRouter();
+
+  useEffect(() => {
+    router.replace('/dashboard/forms');
+  }, [router]);
+
+  return null;
 }

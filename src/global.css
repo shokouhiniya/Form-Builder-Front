@@ -29,6 +29,7 @@
 html {
   height: 100%;
   -webkit-overflow-scrolling: touch;
+  direction: rtl;
 }
 body,
 #root,
@@ -37,6 +38,7 @@ body,
   flex: 1 1 auto;
   min-height: 100%;
   flex-direction: column;
+  direction: rtl;
 }
 img {
   max-width: 100%;
@@ -58,4 +60,29 @@ input[type='number']::-webkit-outer-spin-button {
 input[type='number']::-webkit-inner-spin-button {
   margin: 0;
   -webkit-appearance: none;
+}
+
+/** **************************************
+* Button Icon Spacing Fix
+*************************************** */
+.MuiButton-startIcon {
+  margin-left: 8px !important;
+  margin-right: -4px !important;
+}
+.MuiButton-endIcon {
+  margin-right: 8px !important;
+  margin-left: -4px !important;
+}
+
+/** **************************************
+* Card and Box Spacing
+*************************************** */
+.MuiCard-root {
+  margin-bottom: 16px;
+}
+.MuiCardContent-root {
+  padding: 24px !important;
+}
+.MuiCardContent-root:last-child {
+  padding-bottom: 24px !important;
 }
